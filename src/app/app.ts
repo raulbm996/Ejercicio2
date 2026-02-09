@@ -1,25 +1,14 @@
-import { Component, signal } from '@angular/core';
+// src/app/app.ts
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+// Ajustamos la ruta según tu árbol de archivos
+import { CounterPageComponent } from './pages/counter/counter-pages.component/counter-pages.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet, CounterPageComponent], // Esto quita el error de app.html
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  contador = 20;
-  contadorSignal = signal(20);
-  public aumentar() {
-    this.contador++;
-    this.contadorSignal.update(value => value + 1);
-  }
-  public disminuir() {
-    this.contador--;
-    this.contadorSignal.update(value => value - 1);
-  }
-  public resetear() {
-    this.contador = 20;
-    this.contadorSignal.update(value => value = 20);
-  }
-}
+export class AppComponent { }

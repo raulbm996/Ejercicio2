@@ -1,33 +1,30 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 
 @Component({
-  selector: 'app-hero-page',
-  standalone: true,
   templateUrl: './hero-page.component.html',
+
 })
 export class HeroPageComponent {
 
-  // Señales
-  name = signal<string>('Ironman');
-  age = signal<number>(45);
+  name = signal('Ironman');
+  age = signal(45);
 
-  getHeroDescription(): string {
-    return `${this.name()} - ${this.age()}`;
-  }
+  getHeroDescription = computed(() => {
+    const description = `${this.name()} - ${this.age()} años`;
+    return description;
+  });
 
-  changeHero(): void {
+  changeHero() {
     this.name.set('Spiderman');
     this.age.set(22);
   }
 
-  resetForm(): void {
-    this.name.set('Ironman');
-    this.age.set(45);
-  }
-
-  changeAge(): void {
+  changeAge() {
     this.age.set(60);
   }
 
-  capitalizedName = computed(() => this.name().toUpperCase());
+  resetForm() {
+    this.name.set('Ironman');
+    this.age.set(45);
+  }
 }
